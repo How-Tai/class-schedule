@@ -249,6 +249,26 @@ button.danger {
 	color: #777;
 }
 
+.source-meta {
+	margin-top: 20px;
+	padding: 10px 12px;
+	background: #f5f6f8;
+	border-radius: 8px;
+	overflow-wrap: anywhere;
+}
+
+.source-output {
+	margin: 12px 0 0;
+	padding: 16px;
+	max-height: 70vh;
+	overflow: auto;
+	white-space: pre;
+	background: #111;
+	color: #eee;
+	border-radius: 8px;
+	font: 13px/1.5 monospace;
+}
+
 #loading {
 	padding: 40px;
 	text-align: center;
