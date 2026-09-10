@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>View Source</title>
+	<link rel="stylesheet" href="/admin/style.css">
+</head>
+<body>
+	<header>
+		<div>
+			<h1>View Source</h1>
+			<p class="header-subtitle">Fetch and display the source of a public webpage.</p>
+		</div>
+		<div class="header-actions">
+			<a class="button-link" href="/admin/">Back to Admin</a>
+		</div>
+	</header>
+
+	<main>
+		<p id="loading">Checking owner session...</p>
+		<section id="viewer" class="panel" hidden>
+			<form id="source-form">
+				<div>
+					<label for="url">URL</label>
+					<input id="url" type="url" placeholder="https://example.com" required>
+				</div>
+				<button class="primary" type="submit">View Source</button>
+			</form>
+
+			<div id="source-meta" class="source-meta" hidden></div>
+			<pre id="source-output" class="source-output" hidden></pre>
+		</section>
+	</main>
+
+	<script src="/admin/view-source.js"></script>
+</body>
+</html>
