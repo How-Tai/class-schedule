@@ -77,6 +77,7 @@ async function loadSession() {
 	document.getElementById("welcome").textContent = `Logged in as ${data.username}`;
 	document.getElementById("role").textContent = data.role;
 	document.getElementById("hash-link").hidden = data.role !== "owner";
+	document.getElementById("view-source-panel").hidden = data.role !== "owner";
 }
 
 async function loadAnnouncements() {
@@ -228,6 +229,22 @@ function showMessage(message, error = false) {
 	box.hidden = false;
 	setTimeout(() => box.hidden = true, 4000);
 }
+
+document.getElementById("view-source-form").addEventListener("submit", (event) => {
+	event.preventDefault();
+	if(!session || session.role !== "owner") return;
+
+	const value = document.getElementById("view-source-url").value.trim();
+
+	try {
+		const url = new URL(value);
+		if(url.protocol !== "http:" && url.protocol !== "https:") throw new Error();
+		window.open(`view-source:${url.href}`, "_blank", "noopener,noreferrer");
+	}
+	catch {
+		showMessage("Enter a valid HTTP or HTTPS URL.", true);
+	}
+});
 
 document.getElementById("announcement-form").addEventListener("submit", async (event) => {
 	event.preventDefault();
