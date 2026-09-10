@@ -31,6 +31,24 @@
 		<div id="message" class="message" hidden></div>
 
 		<div class="grid">
+			<section class="panel" id="view-source-panel" hidden>
+				<div class="section-heading">
+					<div>
+						<h2>View Source</h2>
+						<p>Open the browser's normal view-source page for any HTTP or HTTPS URL.</p>
+					</div>
+				</div>
+
+				<form id="view-source-form">
+					<div>
+						<label for="view-source-url">URL</label>
+						<input id="view-source-url" type="url" placeholder="https://example.com" required>
+					</div>
+
+					<button class="primary" type="submit">View Source</button>
+				</form>
+			</section>
+
 			<section class="panel">
 				<div class="section-heading">
 					<div>
