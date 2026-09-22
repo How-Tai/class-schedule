@@ -123,10 +123,12 @@ function getCurrentClass() {
 	return schedule.find(c => c.day === day && c.start <= time && time < c.end);
 }
 
-function getNextClass() {
+function getNextClass(afterTime = null) {
 	const { day, time } = getNowInfo();
+	const earliest = afterTime && afterTime > time ? afterTime : time;
+
 	return schedule
-		.filter(c => c.day === day && c.start > time)
+		.filter(c => c.day === day && c.start >= earliest && c.start > time)
 		.sort((a, b) => a.start.localeCompare(b.start))[0];
 }
 
@@ -191,13 +193,16 @@ function updateDisplay() {
 	const { day, time, seconds, milliseconds } = getNowInfo();
 	const activeEvents = getActiveEvents();
 	const current = getCurrentClass();
-	const nextClass = getNextClass();
+	const activeUntil = activeEvents.length > 0
+		? activeEvents.map(event => normalizeTime(event.end_time)).sort().at(-1)
+		: null;
+	const nextClass = getNextClass(activeUntil);
 	const upcomingEvents = getUpcomingEventsToday();
 
 	document.getElementById("dayTime").textContent = `${day} ${time}:${seconds}`;
 	if(showMilliseconds) document.getElementById("dayTime").textContent += `:${milliseconds.toString().padStart(3, "0")}`;
 
-	renderActiveEvents(activeEvents);
+	renderActiveEvents([]);
 
 	if(activeEvents.length > 0) {
 		document.getElementById("current").textContent = activeEvents.length === 1
